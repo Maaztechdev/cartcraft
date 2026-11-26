@@ -19,6 +19,8 @@ cp .env.example .env        # Windows: copy .env.example .env
 # open .env and set MONGODB_URI (or MONGO_URI), a long random JWT_SECRET,
 # and change the demo account passwords before sharing the app
 npm run seed                # creates demo users and replaces the catalog with 6 products
+# use this if only the demo accounts need creating/updating:
+npm run seed:users          # does not change products
 npm start                   # API on http://localhost:5000
 
 # 2. frontend (new terminal)
@@ -66,8 +68,8 @@ Shipping uses N=514: the fee is Rs 564 and shipping is free at subtotal Rs 1514 
 
 ## Folder structure
 ```
-server/src/models   Mongoose schemas (Order has the unique idempotency index)
-server/src/routes   auth, products, cart, orders
+server/src/models   Mongoose schemas (Order and CheckoutAttempt idempotency indexes)
+server/src/routes   auth, products, cart, checkout, orders
 server/tests        concurrency.js
 client/src          React app
 docs                DECISIONS.md, GIT_PLAN.md, VIVA_NOTES.md
